@@ -1,0 +1,15 @@
+torch
+torchvision
+transformers>=4.53.0
+accelerate
+timm
+pandas
+numpy
+scikit-learn
+pillow
+tqdm
+pyyaml
+matplotlib
+huggingface_hub
+hf_transfer
+safetensors

@@ -1,0 +1,50 @@
+experiment_name: lejepa_siglip2_base_224_megabank_v1
+seed: 42
+
+paths:
+  data_root: /workspace/data/gi-endoscopy-megabank-stage2
+  metadata_csv: /workspace/data/gi-endoscopy-megabank-stage2/metadata/metadata_gi_endoscopy_megabank_stage2_all_sharded.csv
+  out_dir: checkpoints/lejepa_siglip2_base_224_megabank_v1
+
+model:
+  model_name: google/siglip2-so400m-patch14-384
+  image_size: 384
+  embedding_dim: null
+  predictor_hidden_dim: 2048
+  predictor_layers: 2
+  dropout: 0.0
+
+views:
+  crop_scale_min: 0.55
+  crop_scale_max: 1.0
+  ratio_min: 0.85
+  ratio_max: 1.15
+  hflip_p: 0.5
+  rotation_degrees: 10
+  color_jitter: 0.15
+  blur_p: 0.1
+
+loss:
+  predictive: mse
+  sigreg_lambda: 0.08
+  sigreg_num_directions: 64
+  sigreg_num_frequencies: 16
+  sigreg_min_freq: 0.25
+  sigreg_max_freq: 5.0
+
+optim:
+  batch_size: 8
+  grad_accum: 1
+  lr: 1.0e-5
+  predictor_lr: 1.0e-4
+  weight_decay: 0.05
+  warmup_steps: 1000
+  max_steps: 20000
+  grad_clip: 1.0
+  precision: bf16
+  num_workers: 8
+
+logging:
+  log_every: 25
+  save_every: 2500
+  keep_last_n: 3

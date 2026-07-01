@@ -1,0 +1,27 @@
+experiment_name: finetune_hyperkvasir_from_lejepa_base_224_v1
+seed: 42
+
+paths:
+  data_root: /workspace/data/gi-endoscopy-megabank-stage2
+  split_csv: metadata/hyperkvasir_23class_official_70_15_15_split.csv
+  lejepa_checkpoint: checkpoints/lejepa_siglip2_base_224_megabank_v1/best.pt
+  out_dir: checkpoints/finetune_hyperkvasir_from_lejepa_so400m_384_20k/seed42
+
+model:
+  model_name: google/siglip2-so400m-patch14-384
+  image_size: 384
+  dropout: 0.2
+
+optim:
+  epochs: 40
+  batch_size: 12
+  grad_accum: 2
+  backbone_lr: 1.0e-5
+  head_lr: 1.0e-4
+  weight_decay: 0.05
+  warmup_ratio: 0.05
+  label_smoothing: 0.05
+  precision: bf16
+  num_workers: 8
+  use_class_balanced_sampler: false
+  save_metric: micro_f1
